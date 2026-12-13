@@ -149,4 +149,52 @@
     window.addEventListener('resize', requestNavUpdate);
     updateActiveNav();
   }
+
+  /* ----------------------------------------------------------
+     4. Mobile menu
+     The header collapses below 900px. The toggle opens a flat
+     cream panel with the same links and CTA.
+     ---------------------------------------------------------- */
+  var header = document.querySelector('.site-header');
+  var menuToggle = header ? header.querySelector('.menu-toggle') : null;
+  var primaryNav = document.getElementById('primary-nav');
+
+  if (header && menuToggle && primaryNav) {
+    var closeMenu = function () {
+      header.classList.remove('menu-open');
+      menuToggle.setAttribute('aria-expanded', 'false');
+      menuToggle.setAttribute('aria-label', 'Open menu');
+    };
+
+    menuToggle.addEventListener('click', function () {
+      var isOpen = header.classList.toggle('menu-open');
+      menuToggle.setAttribute('aria-expanded', String(isOpen));
+      menuToggle.setAttribute('aria-label', isOpen ? 'Close menu' : 'Open menu');
+    });
+
+    primaryNav.addEventListener('click', function (event) {
+      if (event.target.closest('a, button')) {
+        closeMenu();
+      }
+    });
+
+    document.addEventListener('click', function (event) {
+      if (header.classList.contains('menu-open') && !header.contains(event.target)) {
+        closeMenu();
+      }
+    });
+
+    document.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape' && header.classList.contains('menu-open')) {
+        closeMenu();
+        menuToggle.focus();
+      }
+    });
+
+    window.addEventListener('resize', function () {
+      if (window.innerWidth > 900) {
+        closeMenu();
+      }
+    });
+  }
 })();
