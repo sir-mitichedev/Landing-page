@@ -1,4 +1,4 @@
-# Testung IT — Landing Page
+# Testing IT — Landing Page
 
 A responsive, single-page marketing site for a B2B IT support company. Built with plain HTML, CSS, and vanilla JavaScript — no frameworks, build tools, or dependencies.
 
